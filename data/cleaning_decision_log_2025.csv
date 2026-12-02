@@ -1,0 +1,16 @@
+issue,affected_rows,action_taken,alternative_rejected
+National flights outside selected origins,6042472,"Excluded; retain only ORIGIN in ATL, ORD, DEN",Keep all airports and unnecessarily large joined dataset
+Missing departure delay,12041,Preserve NA and exclude from mean/rate denominator,Replace blanks with zero/on-time
+Missing delay indicator,12041,Preserve NA; use only valid indicators for delay rates,Classify missing indicator as not delayed
+Cancelled flights,12636,Retain for cancellation rate; exclude from operated delay-rate denominator,Drop all cancellations from dataset
+Diverted flights,2748,Retain with explicit flag; exclude from main operated delay-rate denominator,Silently treat diverted flights as normal
+Missing WEATHER_DELAY,943331,Preserve missing; field may not have been downloaded in all months,Impute missing numeric measurements as zero
+Missing ARR_DELAY,891017,Preserve missing; field may not have been downloaded in all months,Impute missing numeric measurements as zero
+Missing OP_UNIQUE_CARRIER,888891,Preserve missing; field may not have been downloaded in all months,Impute missing numeric measurements as zero
+Rows identical on limited visible flight attributes,134268,Keep records: no aircraft/flight ID for defensible deduplication,Drop duplicates on nonunique fields
+Departure indicator/continuous-delay disagreements,0,Flag and disclose; do not overwrite raw BTS measures,Silently force numerical agreement
+Missing NOAA precipitation observation,0,"Keep as unknown, not dry",Replace missing precipitation with 0
+Unmatched flight-weather join keys,0,Preserve flights; record unmatched rows and do not infer weather,Inner join and silently drop flights
+Unknown wet/dry category,0,Keep as unknown; exclude from wet/dry comparison,Classify unknown as dry
+Source rows,7001619,Verified number of downloaded BTS rows across distinct months,Infer total from filenames
+Output joined rows,959147,Confirmed 1:1 flight retention in many-to-one airport-date join,Allow row multiplication
